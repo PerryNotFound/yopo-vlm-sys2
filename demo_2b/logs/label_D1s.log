@@ -1,0 +1,23 @@
+/home/admin0/YOPO-Rally-Whole/YOPO-Rally/.venv/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+Processing 
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/data/D1s/Scene_0/map.tif
+[semantic disk] center=(118.0,-78.0) r=2.0m w_s=3.0 clip=False, pixels=142
+Building cost LUT from 
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/data/D1s/Scene_0/cost_lut_fo
+r_xy_bspline.casadi
+
+******************************************************************************
+This program contains Ipopt, a library for large-scale nonlinear optimization.
+ Ipopt is released as open source code under the Eclipse Public License (EPL).
+         For more information visit https://github.com/coin-or/Ipopt
+******************************************************************************
+
+Overall                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸ 100% 0:00:01
+Optimizing trajectories 0 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╸ 100% 0:00:01
+
+done: /home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/data/D1s/Scene_0/data_opt.toml
+[semantic disk] center=(118.0,-78.0) r=2.0m w_s=3.0 clip=False, pixels=142
+Loading cost LUT from 
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/data/D1s/Scene_0/cost_lut_fo
+r_xy_bspline.casadi

@@ -1,0 +1,104 @@
+/home/admin0/YOPO-Rally-Whole/YOPO-Rally/.venv/lib/python3.10/site-packages/matplotlib/projections/__init__.py:63: UserWarning: Unable to import Axes3D. This may be due to multiple versions of Matplotlib being installed (e.g. as a system package and as a pip package). As a result, the 3D projection is not available.
+  warnings.warn("Unable to import Axes3D. This may be due to multiple versions of "
+=== 验证集分量 loss (total / cost / velocity / p_n / p_theta) ===
+Cache not found, generating cache...
+Cache generation time: 0.7683370113372803
+Cache generated successfully!
+Net-geo on D0 val: 0.00158 0.00127 0.00305 0.00009 0.00042
+Cache loaded successfully!
+Net-sem on D1 val: 0.00156 0.00128 0.00299 0.00010 0.00045
+
+=== 行为指标 (全部 6500 个标注样本, 两模型喂同样输入) ===
+Cache loaded successfully!
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 32418 (\N{CJK UNIFIED IDEOGRAPH-7EA2}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 30424 (\N{CJK UNIFIED IDEOGRAPH-76D8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 35821 (\N{CJK UNIFIED IDEOGRAPH-8BED}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 20041 (\N{CJK UNIFIED IDEOGRAPH-4E49}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 27700 (\N{CJK UNIFIED IDEOGRAPH-6C34}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 22353 (\N{CJK UNIFIED IDEOGRAPH-5751}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 27225 (\N{CJK UNIFIED IDEOGRAPH-6A59}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 31359 (\N{CJK UNIFIED IDEOGRAPH-7A7F}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 20505 (\N{CJK UNIFIED IDEOGRAPH-5019}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 36873 (\N{CJK UNIFIED IDEOGRAPH-9009}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 38738 (\N{CJK UNIFIED IDEOGRAPH-9752}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 19981 (\N{CJK UNIFIED IDEOGRAPH-4E0D}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 34013 (\N{CJK UNIFIED IDEOGRAPH-84DD}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 20013 (\N{CJK UNIFIED IDEOGRAPH-4E2D}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 21697 (\N{CJK UNIFIED IDEOGRAPH-54C1}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 28784 (\N{CJK UNIFIED IDEOGRAPH-7070}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 24213 (\N{CJK UNIFIED IDEOGRAPH-5E95}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 39640 (\N{CJK UNIFIED IDEOGRAPH-9AD8}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:253: UserWarning: Glyph 22270 (\N{CJK UNIFIED IDEOGRAPH-56FE}) missing from font(s) DejaVu Sans.
+  fig.tight_layout()
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 32418 (\N{CJK UNIFIED IDEOGRAPH-7EA2}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 30424 (\N{CJK UNIFIED IDEOGRAPH-76D8}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 35821 (\N{CJK UNIFIED IDEOGRAPH-8BED}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 20041 (\N{CJK UNIFIED IDEOGRAPH-4E49}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 27700 (\N{CJK UNIFIED IDEOGRAPH-6C34}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 22353 (\N{CJK UNIFIED IDEOGRAPH-5751}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 27225 (\N{CJK UNIFIED IDEOGRAPH-6A59}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 31359 (\N{CJK UNIFIED IDEOGRAPH-7A7F}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 20505 (\N{CJK UNIFIED IDEOGRAPH-5019}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 36873 (\N{CJK UNIFIED IDEOGRAPH-9009}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 38738 (\N{CJK UNIFIED IDEOGRAPH-9752}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 19981 (\N{CJK UNIFIED IDEOGRAPH-4E0D}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 34013 (\N{CJK UNIFIED IDEOGRAPH-84DD}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 20013 (\N{CJK UNIFIED IDEOGRAPH-4E2D}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 21697 (\N{CJK UNIFIED IDEOGRAPH-54C1}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 28784 (\N{CJK UNIFIED IDEOGRAPH-7070}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 24213 (\N{CJK UNIFIED IDEOGRAPH-5E95}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 39640 (\N{CJK UNIFIED IDEOGRAPH-9AD8}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 24230 (\N{CJK UNIFIED IDEOGRAPH-5EA6}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+/home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/step6_eval.py:255: UserWarning: Glyph 22270 (\N{CJK UNIFIED IDEOGRAPH-56FE}) missing from font(s) DejaVu Sans.
+  fig.savefig(out, dpi=100, bbox_inches="tight")
+穿盘样本数(至少1条候选穿盘): 164/6500
+穿盘候选数: 305/32500
+穿盘候选预测 cost 变化 Δ = sem - geo: mean=1.205, median=0.852, p90=3.460
+不穿盘候选预测 cost 变化: mean=-0.0081, median=-0.0063
+Net-geo 选中轨迹穿盘的样本数: 68
+argmin 翻转率(Net-sem 换选非穿盘/其他候选): 57.4% (39/68)
+  其中换选到不穿盘候选: 0/68
+全部样本 argmin 一致率: 71.1%
+
+=== 可视化 ===
+saved /home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/figures/eval_traj_grid.png
+saved /home/admin0/YOPO-Rally-Whole/yopo-vlm-sys2/demo_2b/figures/eval_cost_delta_hist.png

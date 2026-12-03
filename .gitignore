@@ -17,3 +17,8 @@ rosbag2_*/
 frame.png
 hsv_clusters.png
 __pycache__/
+
+# demo 2B: 数据集与训练产物不入库(可由脚本复现)
+demo_2b/data/
+demo_2b/models/
+*.casadi
