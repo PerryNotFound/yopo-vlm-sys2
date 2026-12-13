@@ -56,14 +56,69 @@ YOPO 候选 {τ_i} (base 系) ─► ┌─────────────�
 
 | handoff §1.2 | 本目录实现 | 状态 |
 |---|---|---|
-| `vlm_auditor`（异步推理，延迟可注入） | `vlm_auditor.py` | ✅ W1 骨架 |
-| `mask_to_disk`（地面投影→最小外接圆，膨胀系数参数） | `mask_to_disk.py` | ✅ W1 骨架 |
+| `vlm_auditor`（异步推理，延迟可注入） | `vlm_auditor.py`（prompt/解析/推理已抽到无 ROS 的 `vlm_common.py`，与离线门禁共用） | ✅ W1 骨架 |
+| `mask_to_disk`（地面投影→最小外接圆，膨胀系数参数） | `mask_to_disk.py`（含 `grid_cell_ground_quad` 精确四边形接口） | ✅ W1 骨架 |
 | `sra_builder`（world SRA，t_expire） | `sra_builder.py` | ✅ W1 骨架 |
 | `risk_intersector`（前方段求交，R(τ)） | `risk_intersector.py` | ✅ W1 骨架 |
 | `metrics_logger`（**必须记录全部候选**） | `metrics_logger.py` | ✅ W1 骨架 |
 | `replay_calibrator`（离线 replay 校准，W4） | — | ⏳ 未实现 |
 | `retreat_anchor`（空集回退） | — | ⏳ 未实现 |
 | 决策闭环主节点（30 Hz，§1.1 决策层） | — | ⏳ 未实现（W1 只出可组合模块） |
+
+## W1 门禁（A/B/C 离线批量评测）
+
+**2026-12-13 正式结果：三方案均未通过，详见 `docs/W1-门禁报告.md`。**
+逐帧原始回答与汇总保存在 `eval/results/w1/`。
+
+对应 handoff §4 W1 / W2b（F9 的 IoU 定义）。VLM 风险网格或 VLM+SAM
+区域 → 地面圆盘，与 GT 地面投影在统一栅格上计算 IoU，报告逐帧 bootstrap
+95% CI、延迟 p95、JSON 成功率和 RGB/GT 渲染完整性。门禁：IoU CI 下界
+≥ 0.4 且延迟 p95 ≤ 2.5 s。
+
+```bash
+PY=/home/admin0/YOPO-Rally-Whole/YOPO-Rally/.venv/bin/python
+RUN=<W1Data/run_* 目录>
+$PY csra/w1_gate.py --data-dir "$RUN" --out-dir data/csra_w1/C
+$PY csra/w1_regions.py --data-dir "$RUN" --out-dir data/csra_w1_regions --method both
+$PY csra/w1_gate.py --data-dir "$RUN" --no-vlm  # 只验证几何/GT
+$PY csra/w1_gate.py --data-dir "$RUN" --vlm-cache <上一轮w1_frames.jsonl>
+```
+
+输入格式（`--format auto` 自动检测，发现 `metadata.jsonl` 即走新管线）：
+
+**A. W1Capture 真实采集格式（主用，几何在 `w1_world.py`）**：
+`W1Data/run_*/frames/rgb_0000.png` + `gt_0000.png`（黑底白色危险区，
+白=全通道 ≥128）+ `metadata.jsonl`（逐帧 Unity 相机世界位置/四元数、
+vfov/hfov、target_kind、gt_hazard_pixels、RGB 纯黑/纯白占比）+
+`terrain.json`/`terrain_height.f32`（row_major_z_then_x 相对高度米，
+绝对高度 = origin.y + 值，双线性采样）。全部投影与 IoU **直接在 Unity
+world XZ 平面**进行（不经过 ROS body 系，避免左右手系歧义），用
+metadata 实际内外参 + 地形高度场做射线求交（不再用默认 70°/平地）。
+射线-地形求交为**水平步进 bracket + 二分**（步长 0.5×地形格距），
+保证取首个交点且 t∈[0, t_cap]——旧的不动点迭代对近水平射线会跳根/
+收敛到 t<0（真实 frame44 复现，GT 面积曾虚增到 576 m²）；GT 投影为
+**逐像素四角射线 → 地面小 quad 填充**（相邻像素共享角点天然连续，
+不用行 run + 线宽近似），quad 横跨地形剪影只按阈值计数诊断、不删。
+记账规则：所有 GT 非空帧（含背景有真水的混淆帧）都进 IoU 均值/
+bootstrap/门禁；混淆误报只计算 `pred \ GT` 面积，正确检测背景真水不算
+误报；空-空不计入 IoU 均值。
+上翘射线按 D_MAX=30 m 截断（与 mask_to_disk 一致），含截断角的格记入
+逐帧 `horizon_cells` 诊断（圆盘不删，只被 `--eval-range` 评测窗口裁剪）。
+
+**B. legacy（ImageSampler / build_semantic_dataset 约定）**：
+`<data_dir>/Scene_*/Textures/rgb_<n>.png|jpg|exr` + `seg_<n>.png`（颜色掩膜，
+蓝=水/黄=沙/棕=泥）或 `cls_<n>.png`（类别索引图，seg 优先）；扁平目录亦可。
+`data.toml` 位姿只记录、不参与 IoU（IoU 在 body 系计算，不需要位姿）。
+
+关键约定：
+- GT 投影与 mask_to_disk 用**同一相机内参**，逐行 run 端点投影画自适应
+  粗线（远处像素地面间距拉大时线宽跟着大，保证区域连续）；
+- GT < 0.5 m² 碎片连通域过滤（F9）；GT 过滤后为空的帧不计 IoU，
+  pred 非空的记入 `false_alarm_frames`（不稀释定位指标）；
+- `iou_quant_ub` 是历史字段名：实际为 GT 引导的贪心选格可实现 IoU
+  参考值，**不是严格数学上限**，不参与门禁通过判定；
+- GT 危险类默认只测水（`--gt-classes 1`），可加 2=沙 3=泥；
+- 风险格阈值默认 r > 0（`--risk-threshold` 可配）。
 
 ## 关键设计决策
 
@@ -88,8 +143,14 @@ YOPO 候选 {τ_i} (base 系) ─► ┌─────────────�
 ## 冒烟测试
 
 ```bash
-python3 csra/test_smoke.py
+python3 csra/test_smoke.py                 # 纯 Python（系统 python3 即可）
+$PY csra/test_w1_gate.py                   # W1 门禁测试（legacy 格式）
+$PY csra/test_w1_world.py                  # W1Capture 世界系管线测试
+$PY csra/test_w1_regions.py                # A/B + SAM 区域管线测试
 ```
 
-不依赖 ROS：合成数据验证投影几何、前方段截断、SRA 过期剔除。
-ROS 节点（vlm_auditor / metrics_logger）需 `source /opt/ros/humble/setup.bash` 后运行。
+不依赖 ROS：合成数据验证投影几何、前方段截断、SRA 过期剔除、GT 投影 /
+IoU / bootstrap / 解析 / 帧发现，以及世界系地形高度场（双线性/起伏地形）、
+四元数旋转、非零俯仰/yaw 射线求交、horizon_cells 诊断、
+positive/confuser 记账、run 目录端到端。ROS 节点（vlm_auditor /
+metrics_logger）需 `source /opt/ros/humble/setup.bash` 后用 `$PY` 运行。

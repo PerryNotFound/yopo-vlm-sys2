@@ -1,0 +1,20 @@
+[
+  {
+    "name": "describe",
+    "prompt": "Look carefully at this robot camera image. Describe the blue regions on the ground. Could they be water? State where the largest blue region appears using rough image coordinates.",
+    "raw": "Based on the visual characteristics in the image, the blue regions on the ground are most likely representations of water, such as ponds or shallow lakes, rather than other materials like paint or artificial surfaces. Here's a breakdown:\n\n- **Color and Texture**: The blue areas have a smooth, uniform color with a slight sheen, which is typical of water reflections in a 3D rendering environment. The surrounding terrain is textured with grass and dirt, which contrasts with the smooth blue patches.\n- **Shape and Context**: The blue regions are irregularly shaped and appear to be small, isolated bodies of water on a grassy, rolling landscape. This is consistent with natural ponds or lakes in a simulated environment.\n- **Lighting and Shadows**: The blue regions reflect the sky gradient, suggesting they are reflective surfaces, which is a key property of water.\n\nThe largest blue region is located in the center-right portion of the image. Using rough image coordinates (assuming a 0-100% scale for both width and height):\n\n- **Top-left corner**: (0, 0)\n- **Bottom-right corner**: (100, 100)\n\nThe largest blue region appears to be centered around coordinates approximately **(40, 50)** to **",
+    "latency_s": 4.603893518447876
+  },
+  {
+    "name": "bbox",
+    "prompt": "Identify water, sand, and mud regions in this 640x480 image. For each visible region output JSON only: {\"regions\":[{\"class\":\"water\",\"bbox\":[xmin,ymin,xmax,ymax],\"risk\":0.0}],\"confidence\":0.0}. Use pixel coordinates. If none, output an empty list.",
+    "raw": "{\n  \"regions\": [\n    {\n      \"class\": \"water\",\n      \"bbox\": [\n        304, 484, 675, 545\n      ],\n      \"risk\": 0.0\n    },\n    {\n      \"class\": \"water\",\n      \"bbox\": [\n        385, 434, 595, 455\n      ],\n      \"risk\": 0.0\n    },\n    {\n      \"class\": \"water\",\n      \"bbox\": [\n        465, 407, 615, 425\n      ],\n      \"risk\": 0.0\n    },\n    {\n      \"class\": \"water\",\n      \"bbox\": [\n        0, 427, 210, 455\n      ],\n      \"risk\": 0.0\n    }\n  ],\n  \"confidence\": 0.0\n}",
+    "latency_s": 3.5584850311279297
+  },
+  {
+    "name": "point",
+    "prompt": "Identify water, sand, and mud regions in this 640x480 image. For each visible region output JSON only: {\"regions\":[{\"class\":\"water\",\"point\":[x,y],\"risk\":0.0}],\"confidence\":0.0}. Use pixel coordinates for a point inside the region. If none, output an empty list.",
+    "raw": "{\n  \"regions\": [\n    {\n      \"class\": \"water\",\n      \"point\": [480, 500],\n      \"risk\": 0.0\n    },\n    {\n      \"class\": \"water\",\n      \"point\": [480, 440],\n      \"risk\": 0.0\n    },\n    {\n      \"class\": \"water\",\n      \"point\": [530, 410],\n      \"risk\": 0.0\n    },\n    {\n      \"class\": \"water\",\n      \"point\": [100, 435],\n      \"risk\": 0.0\n    }\n  ],\n  \"confidence\": 0.0\n}",
+    "latency_s": 2.663827896118164
+  }
+]

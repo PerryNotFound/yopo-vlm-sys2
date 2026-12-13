@@ -166,6 +166,23 @@ def min_enclosing_circle(points):
     return best
 
 
+def grid_cell_ground_quad(row, col, terrain_height_fn=None,
+                          img_w=IMG_W, img_h=IMG_H, intrinsics_override=None):
+    """单个网格 (row, col) 四角像素对应的 body 系地面四边形（4 个 (x, y)）。
+
+    与 grid_to_disks 共用同一几何；w1_gate 的量化 IoU 上限计算等需要
+    精确四边形（而非外接圆）的场景使用。
+    """
+    fx, fy, cx, cy = intrinsics_override or camera_intrinsics(img_w, img_h)
+    cell_w, cell_h = img_w / GRID_COLS, img_h / GRID_ROWS
+    u0, u1 = col * cell_w, (col + 1) * cell_w
+    v0, v1 = row * cell_h, (row + 1) * cell_h
+    return [
+        ray_ground_point(pixel_ray_body(u, v, fx, fy, cx, cy), terrain_height_fn)
+        for (u, v) in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
+    ]
+
+
 def grid_to_disks(grid, robot_pose=None, inflation=DEFAULT_INFLATION,
                   terrain_height_fn=None, img_w=IMG_W, img_h=IMG_H,
                   intrinsics_override=None):
@@ -182,21 +199,14 @@ def grid_to_disks(grid, robot_pose=None, inflation=DEFAULT_INFLATION,
 
     返回：[{center_x, center_y, radius, r, row, col}, ...]
     """
-    fx, fy, cx, cy = intrinsics_override or camera_intrinsics(img_w, img_h)
-    cell_w, cell_h = img_w / GRID_COLS, img_h / GRID_ROWS
     disks = []
     for row in range(min(len(grid), GRID_ROWS)):
         for col in range(min(len(grid[row]), GRID_COLS)):
             r = grid[row][col]
             if r is None or r <= 0.0:
                 continue
-            u0, u1 = col * cell_w, (col + 1) * cell_w
-            v0, v1 = row * cell_h, (row + 1) * cell_h
-            corners = [
-                ray_ground_point(pixel_ray_body(u, v, fx, fy, cx, cy),
-                                 terrain_height_fn)
-                for (u, v) in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))
-            ]
+            corners = grid_cell_ground_quad(row, col, terrain_height_fn,
+                                            img_w, img_h, intrinsics_override)
             (gx, gy), rad = min_enclosing_circle(corners)
             rad *= inflation
             if robot_pose is not None:

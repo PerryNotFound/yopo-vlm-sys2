@@ -21,4 +21,10 @@ __pycache__/
 # demo 2B: 数据集与训练产物不入库(可由脚本复现)
 demo_2b/data/
 demo_2b/models/
+demo_2b/logs/
 *.casadi
+
+# W1 工作数据与缓存；正式审计结果放 eval/results/w1/
+data/csra_w1/
+data/csra_w1_regions/
+data/csra_w1_regions_full.log

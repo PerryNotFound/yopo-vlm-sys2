@@ -34,7 +34,12 @@ YOPO-Rally 的 **System-2 语义安全层**：YOPO（System-1）基于深度图�
 | **M4** | Veto + Recovery | M2 否决 + 全否决时电机级主动回退（后退→转向最安全侧→交还控制） | `eval/m4_recovery.py` | ✅ |
 | **M5** | VLM Semantic Avoid | 纯 VLM 多类别语义感知（water/mud/sand/tree 分区）→ 否决 + 恢复；无颜色分割，接口与 M2 兼容（方法细节见 `docs/M5-纯VLM语义避障方法说明.md`） | `eval/vlm_semantic_avoid.py` | ✅ |
 
-M2 感知消融（`m2_veto.py` 顶部 `MODE` 切换）：
+## 研究门禁
+
+- [W1 门禁报告](docs/W1-门禁报告.md)：三种冻结 VLM 定位管线在 48 帧受控集上均未通过（2026-12-13）。最好的框+SAM 方案 IoU 均值 0.304，95% CI 下界 0.257，未达到 0.4。原始输出与汇总见 `eval/results/w1/`。
+- 下一阶段转向特征层语义注入（M6a / 方案 3），不再用失败的感知前端推进闭环校准。
+
+## M2 感知消融（`m2_veto.py` 顶部 `MODE` 切换）
 
 | 模式 | 说明 | 论文角色 |
 |---|---|---|

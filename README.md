@@ -38,7 +38,16 @@ failure (a failed VLM inference silently skips that round).
 | **M4** | Veto + Recovery | M2 veto + motor-level active recovery on full veto (back-up → turn toward safest side → hand control back) | `eval/m4_recovery.py` | ✅ |
 | **M5** | VLM Semantic Avoid | Pure-VLM multi-class perception (water/mud/sand/tree zones) → veto + recovery; no color segmentation, interface-compatible with M2 (details: `docs/M5-纯VLM语义避障方法说明.md`) | `eval/vlm_semantic_avoid.py` | ✅ |
 
-Perception ablation within M2 (`MODE` switch at the top of `m2_veto.py`):
+## Research gates
+
+- [W1 gate report (Chinese)](docs/W1-门禁报告.md): all three frozen VLM grounding
+  pipelines failed on the controlled 48-frame set (2026-12-13). The best bbox+SAM
+  variant reached IoU 0.304 (95% CI lower bound 0.257); it did not pass the 0.4 gate.
+  Reproducible raw outputs and summaries are in `eval/results/w1/`.
+- The next research track is feature-level semantic injection (M6a / 方案 3), not
+  further closed-loop calibration with a failed perception frontend.
+
+## Perception ablation within M2 (`MODE` switch at the top of `m2_veto.py`):
 
 | Mode | Description | Role in paper |
 |---|---|---|
