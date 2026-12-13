@@ -44,8 +44,8 @@ failure (a failed VLM inference silently skips that round).
   pipelines failed on the controlled 48-frame set (2026-12-13). The best bbox+SAM
   variant reached IoU 0.304 (95% CI lower bound 0.257); it did not pass the 0.4 gate.
   Reproducible raw outputs and summaries are in `eval/results/w1/`.
-- The next research track is feature-level semantic injection (M6a / 方案 3), not
-  further closed-loop calibration with a failed perception frontend.
+- The next research track is [water-conditioned feature injection](docs/方案3-特征层语义注入主线.md)
+  (M6a / 方案 3), not further closed-loop calibration with a failed perception frontend.
 
 ## Perception ablation within M2 (`MODE` switch at the top of `m2_veto.py`):
 
